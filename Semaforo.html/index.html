@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semáforo Interativo</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <h1>Semáforo Interativo</h1>
+    
+    <div id="mensagem"></div>
+    
+    <div id="semaforo">
+        <div id="vermelho" class="luz"></div>
+        <div id="amarelo" class="luz"></div>
+        <div id="verde" class="luz"></div>
+    </div>
+
+    <button onclick="acenderVermelho()">Vermelho</button>
+    <button onclick="acenderAmarelo()">Amarelo</button>
+    <button onclick="acenderVerde()">Verde</button>
+    <button onclick="desligar()">Desligar</button>
+
+    <script>
+        function acenderVermelho() {
+            // cada elemento ter sua cor que pode ser igual ao vermelho e o console so pode retorna vermelho
+            const luzVermelho = document.getElementById('vermelho');
+            const luzAmarelo = document.getElementById('amarelo');
+            const luzVerde = document.getElementById('verde');
+            const mensagem = document.getElementById('mensagem');
+
+           // para camuflar as cores para nao dar conflito de cores 
+            luzVermelho.style.backgroundColor = '#555';
+            luzAmarelo.style.backgroundColor = '#555';
+            luzVerde.style.backgroundColor = '#555';
+
+            //para dar a luz vermelha
+            luzVermelho.style.backgroundColor = 'red';
+
+            
+            mensagem.textContent = 'Pare';
+            mensagem.style.color = 'red';
+        }
+
+        function acenderAmarelo() {
+            const luzVermelho = document.getElementById('vermelho');
+            const luzAmarelo = document.getElementById('amarelo');
+            const luzVerde = document.getElementById('verde');
+            const mensagem = document.getElementById('mensagem');
+
+            luzVermelho.style.backgroundColor = '#555';
+            luzAmarelo.style.backgroundColor = '#555';
+            luzVerde.style.backgroundColor = '#555';
+
+            luzAmarelo.style.backgroundColor = 'yellow';
+
+            mensagem.textContent = 'Atenção';
+            mensagem.style.color = 'orange';
+        }
+
+        function acenderVerde() {
+            const luzVermelho = document.getElementById('vermelho');
+            const luzAmarelo = document.getElementById('amarelo');
+            const luzVerde = document.getElementById('verde');
+            const mensagem = document.getElementById('mensagem');
+
+            luzVermelho.style.backgroundColor = '#555';
+            luzAmarelo.style.backgroundColor = '#555';
+            luzVerde.style.backgroundColor = '#555';
+
+            luzVerde.style.backgroundColor = 'green';
+
+            mensagem.textContent = 'Siga';
+            mensagem.style.color = 'green';
+        }
+        //funçao desligar o negocio kk
+        function desligar() {
+            const luzVermelho = document.getElementById('vermelho');
+            const luzAmarelo = document.getElementById('amarelo');
+            const luzVerde = document.getElementById('verde');
+            const mensagem = document.getElementById('mensagem');
+
+            // Apaga todas as luzes
+            luzVermelho.style.backgroundColor = '#555';
+            luzAmarelo.style.backgroundColor = '#555';
+            luzVerde.style.backgroundColor = '#555';
+
+            // Limpa a mensagem
+            mensagem.textContent = '';
+        }
+    </script>
+</body>
+</html>
